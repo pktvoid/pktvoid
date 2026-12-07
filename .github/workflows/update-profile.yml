@@ -1,0 +1,41 @@
+name: Update terminal profile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/update-profile.yml'
+      - 'scripts/update_profile.py'
+      - 'assets/ghost.svg'
+permissions:
+  contents: write
+concurrency:
+  group: terminal-profile-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fetch repositories and generate terminal
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_profile.py
+      - name: Commit changed profile
+        run: |
+          git add README.md terminal.svg
+          if git diff --cached --quiet; then
+            echo 'Profile is already up to date.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update terminal profile'
+          git push origin HEAD:main
