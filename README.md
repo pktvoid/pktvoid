@@ -10,4 +10,8 @@ Independent developer focused on how network traffic is observed, classified, an
 - **Traffic inspection** — deep packet inspection (DPI) and its impact on connectivity.
 - **Linux networking** — command-line tools and traffic routing.
 
+## Public projects
+
+- [zsh-pro](https://github.com/pktvoid/zsh-pro)
+
 [Browse repositories](https://github.com/pktvoid?tab=repositories)
